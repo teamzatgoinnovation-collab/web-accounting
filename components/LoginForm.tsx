@@ -51,7 +51,7 @@ export function LoginForm() {
 
   return (
     <ErpnextLoginCard
-      productTitle="Tracker"
+      productTitle="Accounting"
       usr={usr}
       pwd={pwd}
       busy={busy}
@@ -60,15 +60,6 @@ export function LoginForm() {
       onPwdChange={setPwd}
       onSubmit={(e) => void onLogin(e)}
       onTestSite={() => void onPing()}
-      footerHint={
-        <>
-          Login uses the Next.js BFF and an encrypted httpOnly cookie. Set{" "}
-          <code className="rounded bg-[var(--color-muted)] px-1">ERPNEXT_SESSION_SECRET</code> in
-          production. For local dev, copy{" "}
-          <code className="rounded bg-[var(--color-muted)] px-1">.env.example</code> to{" "}
-          <code className="rounded bg-[var(--color-muted)] px-1">.env.local</code>.
-        </>
-      }
     />
   );
 }
