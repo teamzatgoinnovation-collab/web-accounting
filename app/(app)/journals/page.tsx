@@ -49,7 +49,7 @@ export default function JournalsPage() {
     try {
       const [jEnv, aEnv] = await Promise.all([
         callZatGoApi<Journal[]>(ZatGoApi.accounting.journalsList, { page: 1, page_size: 50 }),
-        callZatGoApi<Account[]>(ZatGoApi.accounting.journalsListAccounts, { page: 1, page_size: 100 }),
+        callZatGoApi<Account[]>(ZatGoApi.accounting.journalsListAccounts, {}),
       ]);
       setRows(Array.isArray(jEnv.data) ? jEnv.data : []);
       setAccounts(Array.isArray(aEnv.data) ? aEnv.data : []);
